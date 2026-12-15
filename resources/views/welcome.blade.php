@@ -12,6 +12,10 @@
         .eyebrow { margin: 0 0 .5rem; color: #4f46e5; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
         h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
         .intro { margin: .85rem 0 2rem; color: #526074; line-height: 1.6; }
+        .header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+        .logout-form { flex: 0 0 auto; }
+        .logout-button { width: auto; padding: .55rem .8rem; color: #334155; background: #e2e8f0; font-size: .9rem; }
+        .logout-button:hover { background: #cbd5e1; }
         .success { margin-bottom: 1.5rem; padding: 1rem; border-radius: .7rem; color: #166534; background: #dcfce7; }
         .field { margin-bottom: 1.25rem; }
         label { display: block; margin-bottom: .45rem; font-weight: 700; }
@@ -25,8 +29,16 @@
 </head>
 <body>
     <main class="card">
-        <p class="eyebrow">{{ config('app.name') }}</p>
-        <h1>Contactez-nous</h1>
+        <div class="header">
+            <div>
+                <p class="eyebrow">{{ config('app.name') }}</p>
+                <h1>Contactez-nous</h1>
+            </div>
+            <form class="logout-form" action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button class="logout-button" type="submit">Se déconnecter</button>
+            </form>
+        </div>
         <p class="intro">Une question ou un projet à partager ? Envoyez-nous votre message.</p>
 
         @if (session('success'))
