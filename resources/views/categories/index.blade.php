@@ -2,7 +2,10 @@
     <x-slot name="header">
         <div class="flex items-center justify-between gap-4">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">Catégories</h2>
-            <a href="{{ route('categories.create') }}" class="rounded-md px-4 py-2 text-sm font-semibold text-white" style="background-color: #4f46e5; color: #ffffff;">Nouvelle catégorie</a>
+            <div class="flex items-center gap-3">
+                <a href="{{ route('categories.export') }}" class="rounded-md border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">Exporter CSV</a>
+                <a href="{{ route('categories.create') }}" class="rounded-md px-4 py-2 text-sm font-semibold text-white" style="background-color: #4f46e5; color: #ffffff;">Nouvelle catégorie</a>
+            </div>
         </div>
     </x-slot>
 

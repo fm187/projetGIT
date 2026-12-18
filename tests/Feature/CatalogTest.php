@@ -36,3 +36,19 @@ test('an authenticated user can create a product in a category', function () {
     ]);
     expect(Product::first()->category->is($category))->toBeTrue();
 });
+
+test('an authenticated user can export categories and products as CSV', function () {
+    $user = User::factory()->create();
+    $category = Category::create(['name' => 'Livres']);
+    Product::create(['name' => 'Roman', 'category_id' => $category->id]);
+
+    $this->actingAs($user)
+        ->get(route('categories.export'))
+        ->assertOk()
+        ->assertHeader('content-disposition', 'attachment; filename=categories.csv');
+
+    $this->actingAs($user)
+        ->get(route('products.export'))
+        ->assertOk()
+        ->assertHeader('content-disposition', 'attachment; filename=produits.csv');
+});

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CatalogExportController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -34,6 +35,9 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+    Route::get('categories/export', [CatalogExportController::class, 'categories'])->name('categories.export');
+    Route::get('products/export', [CatalogExportController::class, 'products'])->name('products.export');
+
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('products', ProductController::class)->except('show');
 
