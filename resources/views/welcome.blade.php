@@ -12,6 +12,9 @@
         .eyebrow { margin: 0 0 .5rem; color: #4f46e5; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
         h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
         .intro { margin: .85rem 0 2rem; color: #526074; line-height: 1.6; }
+        .catalog-links { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 2rem; }
+        .catalog-links a { padding: .65rem .9rem; border-radius: .55rem; color: #3730a3; background: #eef2ff; font-weight: 700; text-decoration: none; }
+        .catalog-links a:hover { background: #e0e7ff; }
         .header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
         .logout-form { flex: 0 0 auto; }
         .logout-button { width: auto; padding: .55rem .8rem; color: #334155; background: #e2e8f0; font-size: .9rem; }
@@ -40,6 +43,12 @@
             </form>
         </div>
         <p class="intro">Une question ou un projet à partager ? Envoyez-nous votre message.</p>
+        <nav class="catalog-links" aria-label="Gestion du catalogue">
+            <a href="{{ route('categories.create') }}">Créer une catégorie</a>
+            <a href="{{ route('products.create') }}">Créer un produit</a>
+            <a href="{{ route('categories.index') }}">Voir les catégories</a>
+            <a href="{{ route('products.index') }}">Voir les produits</a>
+        </nav>
 
         @if (session('success'))
             <div class="success" role="status">{{ session('success') }}</div>
